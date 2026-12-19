@@ -29,7 +29,7 @@ def reply_admin(m):
     except Exception as e:
         bot.reply_to(m, f"خطأ: {e}")
 
-@bot.message_handler(func=lambda m: m.text in ["اطلب هوية 🪪", "اطلب لوجو", "اطلب بانر 🎨"])
+@bot.message_handler(func=lambda m: m.text and m.text.startswith("اطلب"))
 def buttons(m):
     users[m.from_user.id] = {"step": "name", "type": m.text}
     bot.reply_to(m, "تمام 👌\n1️⃣ اسم البراند / المطعم إيه؟")

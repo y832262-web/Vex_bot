@@ -26,7 +26,7 @@ def reply_admin(m):
     except Exception as e:
         bot.reply_to(m, f"خطأ: {e}")
         @bot.message_handler(func=lambda m: m.text and "سعار" in m.text)
-def prices(m):
+        def prices(m):
     bot.reply_to(m," الاسعار VEX LOGO\n\nلوجو: 500 ج\nبانر: 200 ج\nهوية كاملة: 1500 ج\n\nللطلب دوس على زرار اطلب 👇")
 
 @bot.message_handler(func=lambda m: m.text and "اطلب" in m.text)

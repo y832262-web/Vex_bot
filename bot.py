@@ -26,6 +26,8 @@ def start(m):
 
 @bot.message_handler(commands=['reply'])
 def reply_admin(m):
+        if m.from_user.id != ADMIN_ID:
+        return
     try:
         parts = m.text.split(maxsplit=2)
         uid = int(parts[1])
@@ -41,8 +43,6 @@ def buttons(m):
 
 @bot.message_handler(func=lambda m: True)
 def auto(m):
-    if m.from_user.id == ADMIN_ID:
-        return
     if m.text and m.text.startswith("/"):
         return
     name = m.from_user.first_name or ""

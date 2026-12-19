@@ -11,7 +11,7 @@ users = {}
 def start(m):
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
     markup.add("اطلب لوجو", "اطلب بانر")
-    markup.add("اطلب سعر", "اطلب هويه")
+    markup.add("اطلب هوية", "اطلب الاسعار")
     bot.reply_to(m, "اهلا بيك في VEX LOGO 👋\nاختار من تحت")
     users[m.from_user.id] = {"step": None}
 
@@ -25,8 +25,7 @@ def reply_admin(m):
         bot.reply_to(m, "تم ✅")
     except Exception as e:
         bot.reply_to(m, f"خطأ: {e}")
-
-@bot.message_handler(func=lambda m: m.text and "الاسعار" in m.text)
+        @bot.message_handler(func=lambda m: m.text and "سعار" in m.text)
 def prices(m):
     bot.reply_to(m," الاسعار VEX LOGO\n\nلوجو: 500 ج\nبانر: 200 ج\nهوية كاملة: 1500 ج\n\nللطلب دوس على زرار اطلب 👇")
 

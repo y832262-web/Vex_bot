@@ -15,7 +15,7 @@ def start(m):
 
 @bot.message_handler(func=lambda m: m.text and "سعار" in m.text)
 def prices(m):
-    bot.reply_to(m, "💰 الاسعار:\n\n- لوجو: 50 جنيه\n- بانر: 70 جنيه\n- هوية كاملة: 150 جنيه\n\nللطلب دوس على زرار اطلب")
+    bot.reply_to(m, "💰 الاسعار:\n\n- لوجو: 500 جنيه\n- بانر: 200 جنيه\n- هوية كاملة: 1500 جنيه\n\nللطلب دوس على زرار اطلب")
 
 @bot.message_handler(func=lambda m: m.text and "اطلب" in m.text)
 def order(m):

@@ -49,23 +49,4 @@ def auto(m):
     if step == "name":
         u["name"] = m.text
         u["step"] = "colors"
-        bot.reply_to(m, "2️⃣ الألوان والستايل اللي بتحبه إيه؟\nمثال: اسود ودهبي، ستايل فخم")
-        return
-
-    if step == "colors":
-        u["colors"] = m.text
-        u["step"] = "details"
-        bot.reply_to(m, "3️⃣ أي تفاصيل تانية حابب تضيفها؟\nلو مفيش اكتب (مفيش)")
-        return
-
-    if step == "details":
-        u["details"] = m.text
-        txt = f"طلب جديد 🔥\n\n👤 العميل: {uid}\n🏷️ النوع: {u.get('type')}\n📌 الاسم: {u.get('name')}\n🎨 الألوان / الستايل: {u.get('colors')}\n📝 تفاصيل: {u.get('details')}"
-        bot.send_message(ADMIN_ID, txt)
-        bot.reply_to(m, "تم ارسال طلبك ✅\nهرد عليك في أقرب وقت ❤️")
-        users[uid] = {"step": None}
-        return
-
-    bot.reply_to(m, "دوس على زرار من تحت عشان تطلب 👇")
-
-bot.infinity_polling()
+        bot.reply_to(m,

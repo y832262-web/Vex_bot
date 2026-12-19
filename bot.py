@@ -26,8 +26,6 @@ def start(m):
 
 @bot.message_handler(commands=['reply'])
 def reply_admin(m):
-    if m.from_user.id != ADMIN_ID:
-        return
     try:
         parts = m.text.split(maxsplit=2)
         uid = int(parts[1])

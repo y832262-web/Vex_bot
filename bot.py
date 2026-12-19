@@ -11,7 +11,7 @@ users = {}
 def start(m):
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
     markup.add("اطلب لوجو", "اطلب بانر")
-    markup.add("اطلب الاسعار", "اطلب هويه")
+    markup.add("اطلب سعر", "اطلب هويه")
     bot.reply_to(m, "اهلا بيك في VEX LOGO 👋\nاختار من تحت")
     users[m.from_user.id] = {"step": None}
 

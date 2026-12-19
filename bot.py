@@ -6,6 +6,7 @@ TOKEN = os.getenv("BOT_TOKEN")
 ADMIN_ID = 9193235287
 
 bot = telebot.TeleBot(TOKEN)
+users = {}
 
 @bot.message_handler(commands=['start'])
 def start(m):
@@ -13,6 +14,7 @@ def start(m):
     markup.add("اطلب بانر 🎨", "اطلب لوجو")
     markup.add("اطلب هوية 🪪")
     bot.reply_to(m, "👋 اهلا بيك في VEX LOGO\nاختار من الازرار تحت")
+    users[m.from_user.id] = {"step": None}
 
 @bot.message_handler(commands=['reply'])
 def reply_admin(m):
@@ -29,17 +31,38 @@ def reply_admin(m):
 
 @bot.message_handler(func=lambda m: m.text in ["اطلب هوية 🪪", "اطلب لوجو", "اطلب بانر 🎨"])
 def buttons(m):
-    bot.reply_to(m, "اكتب طلبك هنا، الاسم + اي تفاصيل، وهرد عليك")
+    users[m.from_user.id] = {"step": "name", "type": m.text}
+    bot.reply_to(m, "تمام 👌\n1️⃣ اسم البراند / المطعم إيه؟")
 
 @bot.message_handler(func=lambda m: True)
 def auto(m):
     if m.text and m.text.startswith("/"):
         return
-    if m.from_user.id == ADMIN_ID:
-        bot.send_message(ADMIN_ID, f"طلب جديد منك (تجربة):\n{m.text}")
-        bot.reply_to(m, "تم ارسال طلبك ✅")
+    uid = m.from_user.id
+    u = users.get(uid, {"step": None})
+    step = u.get("step")
+
+    if step == "name":
+        u["name"] = m.text
+        u["step"] = "colors"
+        bot.reply_to(m, "2️⃣ الألوان والستايل اللي بتحبه إيه؟\nمثال: اسود ودهبي، ستايل فخم")
         return
-    bot.send_message(ADMIN_ID, f"طلب جديد من {m.from_user.id}:\n{m.text}")
-    bot.reply_to(m, "تم ارسال طلبك ✅")
+
+    if step == "colors":
+        u["colors"] = m.text
+        u["step"] = "details"
+        bot.reply_to(m, "3️⃣ أي تفاصيل تانية حابب تضيفها؟\nلو مفيش اكتب (مفيش)")
+        return
+
+    if step == "details":
+        u["details"] = m.text
+        txt = f"طلب جديد 🔥\n\n👤 العميل: {uid}\n🏷️ النوع: {u.get('type')}\n📌 الاسم: {u.get('name')}\n🎨 الألوان / الستايل: {u.get('colors')}\n📝 تفاصيل: {u.get('details')}"
+        bot.send_message(ADMIN_ID, txt)
+        bot.reply_to(m, "تم ارسال طلبك ✅\nهرد عليك في أقرب وقت ❤️")
+        users[uid] = {"step": None}
+        return
+
+    # لو بعت من غير ما يدوس زرار
+    bot.reply_to(m, "دوس على زرار من تحت عشان تطلب 👇")
 
 bot.infinity_polling()

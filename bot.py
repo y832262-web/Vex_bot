@@ -12,7 +12,7 @@ users = {}
 def start(m):
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
     markup.add("اطلب بانر 🎨", "اطلب لوجو")
-    markup.add("اطلب هوية 🪪")
+    markup.add("اطلب هوية 🪪", "الأسعار 💰")
     bot.reply_to(m, "👋 اهلا بيك في VEX LOGO\nاختار من الازرار تحت")
     users[m.from_user.id] = {"step": None}
 
@@ -28,6 +28,11 @@ def reply_admin(m):
         bot.reply_to(m, "تم ✅")
     except Exception as e:
         bot.reply_to(m, f"خطأ: {e}")
+
+@bot.message_handler(func=lambda m: m.text and "الأسعار" in m.text)
+def prices(m):
+    bot.reply_to(m, "💰 أسعار VEX LOGO\n\n🎨 لوجو: 500 ج\n- 2 مقترح + تعديلين\n\n🖼️ بانر: 200 ج\n- مقاس سوشيال ميديا\n\n🪪 هوية كاملة: 1500 ج\n- لوجو + ألوان + خطوط + كارت\n\nللطـلب دوس على زرار اطلب من تحت 👇")
+
 @bot.message_handler(func=lambda m: m.text and "اطلب" in m.text)
 def buttons(m):
     users[m.from_user.id] = {"step": "name", "type": m.text}
@@ -61,7 +66,6 @@ def auto(m):
         users[uid] = {"step": None}
         return
 
-    # لو بعت من غير ما يدوس زرار
     bot.reply_to(m, "دوس على زرار من تحت عشان تطلب 👇")
 
 bot.infinity_polling()

@@ -14,6 +14,7 @@ def start(m):
     markup.add("اطلب بانر", "اطلب لوجو")
     markup.add("اطلب هوية", "اطلب الاسعار")
     bot.reply_to(m, "اهلا بيك في VEX LOGO 🎨\nاختار من الزراير تحت:", reply_markup=markup)
+    users[m.from_user.id] = {"step": None}
 
 @bot.message_handler(commands=['post'])
 def post(m):
@@ -38,14 +39,37 @@ def prices(m):
 
 @bot.message_handler(func=lambda m: m.text and "اطلب" in m.text)
 def order(m):
-    bot.reply_to(m, "تمام ✅\nابعتلي تفاصيل طلبك: الاسم واللون والفكرة، وهنرد عليك.")
-    try:
-        bot.send_message(ADMIN_ID, f"طلب جديد من {m.from_user.first_name}:\n{m.text}")
-    except Exception as e:
-        pass
+    users[m.from_user.id] = {"step": "name", "type": m.text}
+    bot.reply_to(m, "تمام ✅\n1- اسم البراند / المطعم ايه؟")
 
 @bot.message_handler(func=lambda m: True)
 def auto(m):
+    if m.text and m.text.startswith("/"):
+        return
+    uid = m.from_user.id
+    u = users.get(uid, {"step": None})
+    step = u.get("step")
+
+    if step == "name":
+        u["name"] = m.text
+        u["step"] = "colors"
+        bot.reply_to(m, "2- الألوان والستايل ايه؟\nمثال: اسود ودهبي، ستايل فخم")
+        return
+
+    if step == "colors":
+        u["colors"] = m.text
+        u["step"] = "details"
+        bot.reply_to(m, "3- اي تفاصيل تانية؟ لو مفيش اكتب مفيش")
+        return
+
+    if step == "details":
+        u["details"] = m.text
+        txt = f"طلب جديد 🔥\nالنوع: {u.get('type')}\nالاسم: {u.get('name')}\nالألوان: {u.get('colors')}\nتفاصيل: {u.get('details')}\nالعميل: {uid}"
+        bot.send_message(ADMIN_ID, txt)
+        bot.reply_to(m, "تم ارسال طلبك ✅ هرد عليك قريب ❤️")
+        users[uid] = {"step": None}
+        return
+
     bot.reply_to(m, "دوس على زرار من الزراير تحت 👇")
 
 bot.infinity_polling()

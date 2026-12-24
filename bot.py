@@ -16,6 +16,19 @@ def start(m):
     bot.reply_to(m, "اهلا بيك في VEX LOGO 🎨\nاختار من الزراير تحت:", reply_markup=markup)
     users[m.from_user.id] = {"step": None}
 
+@bot.message_handler(commands=['reply'])
+def reply_admin(m):
+    if m.from_user.id != ADMIN_ID:
+        return
+    try:
+        p = m.text.split(maxsplit=2)
+        uid = int(p[1])
+        txt = p[2]
+        bot.send_message(uid, txt)
+        bot.reply_to(m, "تم ✅")
+    except Exception as e:
+        bot.reply_to(m, f"خطأ: {e}\nاكتب كده: /reply 123456789 رسالتك")
+
 @bot.message_handler(commands=['post'])
 def post(m):
     if m.from_user.id != ADMIN_ID:
